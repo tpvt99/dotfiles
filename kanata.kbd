@@ -1,0 +1,20 @@
+;; kanata — minimal config (macOS + Ubuntu)
+;; Caps Lock: tap = Esc, hold (or press with another key) = Ctrl
+
+(defcfg
+  process-unmapped-keys yes   ;; every key not listed below works normally
+)
+
+(defsrc
+  caps
+)
+
+(defalias
+  ;; tap-hold-press <tap ms> <hold ms> <tap action> <hold action>
+  ;; switches to Ctrl as soon as another key is pressed, so a quick Caps+a is Ctrl-a, not Esc then a
+  cap (tap-hold-press 200 200 esc lctl)
+)
+
+(deflayer base
+  @cap
+)

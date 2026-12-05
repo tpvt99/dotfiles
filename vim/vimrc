@@ -1,0 +1,7 @@
+" Load Vim's built-in defaults (syntax highlighting, filetype detection, etc.).
+" Vim skips defaults.vim once any user vimrc exists, so source it explicitly.
+unlet! skip_defaults_vim
+source $VIMRUNTIME/defaults.vim
+
+" Treat #!/bin/sh scripts as POSIX sh, so $(...) isn't highlighted as an error
+let g:is_posix = 1

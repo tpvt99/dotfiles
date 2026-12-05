@@ -2,12 +2,13 @@
 # Link configs from this repo into place. Safe to re-run.
 set -e
 DOT="$HOME/dotfiles"
+mkdir -p "$HOME/.config"
 
 # 1. For tmux >= 3.1 later, can use .config/tmux folder
-mkdir -p "$HOME/.config/tmux"
-ln -sfn "$DOT/.tmux.conf" "$HOME/.config/tmux/tmux.conf"
+ln -sfn "$DOT/tmux" "$HOME/.config/tmux"
 
-# 2. For neovim
+# 2. For vim >= 9.1.0327, no ~/.vimrc or ~/.vim/vimrc
+ln -sfn "$DOT/vim" "$HOME/.config/vim"
 
 
 # 3. git
@@ -18,7 +19,7 @@ ln -sfn "$DOT/.tmux.conf" "$HOME/.config/tmux/tmux.conf"
 #
 # Wezterm
 #
-#
+
 # kitty
 #
 #
@@ -29,18 +30,8 @@ ln -sfn "$DOT/.tmux.conf" "$HOME/.config/tmux/tmux.conf"
 
 # Keyboard remapping: Karabiner for macOS, kanata on Linux
 case "$(uname)" in
-Darwin)
-  # Karabiner: link the whole folder (Karabiner may miss changes made through a file symlink)
-  if [ -d "$HOME/.config/karabiner" ] && [ ! -L "$HOME/.config/karabiner" ]; then
-    mv "$HOME/.config/karabiner" "$HOME/.config/karabiner.bak"
-  fi
-  ln -sfn "$DOT/karabiner" "$HOME/.config/karabiner"
-  ;;
-Linux)
-  # kanata (run with: kanata -c ~/.config/kanata/kanata.kbd)
-  mkdir -p "$HOME/.config/kanata"
-  ln -sfn "$DOT/kanata.kbd" "$HOME/.config/kanata/kanata.kbd"
-  ;;
+Darwin) ln -sfn "$DOT/karabiner" "$HOME/.config/karabiner" ;;
+Linux) ln -sfn "$DOT/kanata" "$HOME/.config/kanata" ;;
 esac
 
 # zsh

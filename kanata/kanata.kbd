@@ -1,4 +1,4 @@
-;; kanata — minimal config (macOS + Ubuntu)
+;; kanata — minimal config (Ubuntu)
 ;; Caps Lock: tap = Esc, hold (or press with another key) = Ctrl
 
 (defcfg
